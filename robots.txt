@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://torikul20250.github.io/st-caption-bd/sitemap.xml
+
