@@ -691,8 +691,8 @@
       .lang-btn .lang-chev { width: 13px; height: 13px; color: var(--ink-soft); }
       .lang-btn:active { transform: scale(.96); }
       .lang-panel {
-        position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 45;
-        width: 248px; max-height: 330px; overflow-y: auto;
+        position: fixed; top: 112px; right: 12px; left: auto; z-index: 999;
+        width: min(248px, calc(100vw - 24px)); max-height: 330px; overflow-y: auto;
         background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
         box-shadow: 0 14px 38px rgba(0, 0, 0, .22); padding: 8px;
       }
@@ -875,7 +875,7 @@
         border: 2px solid var(--bg); line-height: 1;
       }
       .bell-panel {
-        position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 45;
+        position: fixed; top: 112px; right: 12px; left: auto; z-index: 999; max-width: calc(100vw - 24px);
         width: 308px; max-width: calc(100vw - 24px); max-height: 430px; overflow-y: auto;
         background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
         box-shadow: 0 14px 38px rgba(0, 0, 0, .22); padding: 10px;
@@ -1107,7 +1107,7 @@
       } catch (e) {}
     </script>
   <style>body.cat-mode .hero,body.cat-mode .trend,body.cat-mode .cat-head,body.cat-mode .cat-grid{display:none!important}</style>
-</head>
+<style>html,body{overflow-x:hidden;max-width:100vw}</style></head>
   <body>
     <div class="wrap">
       <div class="topbar">
