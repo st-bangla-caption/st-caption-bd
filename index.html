@@ -1106,7 +1106,8 @@
         if (stTheme === "dark" || stTheme === "light") document.documentElement.setAttribute("data-theme", stTheme);
       } catch (e) {}
     </script>
-  </head>
+  <style>body.cat-mode .hero,body.cat-mode .trend,body.cat-mode .cat-head,body.cat-mode .cat-grid{display:none!important}</style>
+</head>
   <body>
     <div class="wrap">
       <div class="topbar">
@@ -8948,6 +8949,7 @@ var SEL='dialog[open],#admin-panel,#composer-view,#privacy-view,#about-view,#con
 function vis(){return Array.prototype.filter.call(document.querySelectorAll(SEL),function(e){var st=getComputedStyle(e);return !e.hidden&&st.display!=='none'&&st.visibility!=='hidden';});}
 var last=0,lastCat='all';
 document.addEventListener('click',function(){setTimeout(function(){var n=vis().length;if(n>last){try{history.pushState({stBack:n},'',location.href);}catch(e){}}last=n;try{if(window.activeCat&&activeCat!=='all'&&activeCat!==lastCat){history.pushState({stBack:'cat'},'',location.href);}lastCat=activeCat;}catch(e){}},60);},true);
+setInterval(function(){try{document.body.classList.toggle('cat-mode',!!(window.activeCat&&activeCat!=='all'));}catch(e){}},300);
 window.addEventListener('popstate',function(){var v=vis();if(v.length){var e=v[v.length-1];if(e.tagName==='DIALOG'){try{e.close();}catch(x){}}e.hidden=true;e.style.display='none';e.classList.remove('open','show','active');last=vis().length;}else if(window.activeCat&&activeCat!=='all'){activeCat='all';lastCat='all';try{refreshChips();refreshCatGrids();render();}catch(e){}window.scrollTo({top:0,behavior:'smooth'});}else{history.back();}});
 })();
 </script>
