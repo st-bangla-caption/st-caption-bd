@@ -3258,6 +3258,8 @@
          shown directly on the home page — no language step comes first.
          Tapping a card opens that category's captions below. ---------- */
       function pickCategory(lang, catId) {
+        var catFiles=["islamic","sad","love","mother","funny","attitude","friendship","emotion","motivation","birthday","nature","greetings","bio","en-sad","en-funny","en-love","en-attitude","en-friendship","en-motivation","en-birthday","en-bio"];
+        if (catFiles.indexOf(catId)>=0) { location.href="categories/"+catId+".html"; return; }
         if (activeLang !== lang) {
           activeLang = lang;
           activeCat = catId;
