@@ -70,5 +70,13 @@ footer{margin-top:28px;color:#777;font-size:14px}.cap-list li{display:flex;align
 <footer><a href="../">Bangla Caption BD — Bangla and English captions for everyday posts.</a></footer>
 </div>
 <script>document.querySelectorAll(".copy-btn").forEach(function(b){b.addEventListener("click",function(){var t=b.parentElement.querySelector(".cap-text").textContent;function done(m){b.textContent=m;setTimeout(function(){b.textContent=b.dataset.label;},1500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done("✓ Copied");},function(){done("Copy failed");});}else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done("✓ Copied");}catch(e){done("Copy failed");}document.body.removeChild(ta);}});});</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>(function(){try{firebase.initializeApp({
+        apiKey: "AIzaSyAsid6V5zUzhJyP1YZgGMPVo1-AE70lw7g",
+        authDomain: "st-news-bd.firebaseapp.com",
+        projectId: "st-news-bd",
+        storageBucket: "st-news-bd.firebasestorage.app",
+        messagingSenderId: "218649351947",
+        appId: "1:218649351947:web:fc2615fe5cbe96d4d4b40e"
+      });firebase.firestore().collection("caption_posts").where("cat","==","en-motivation").get().then(function(snap){var ul=document.querySelector(".cap-list");snap.forEach(function(d){var t=(d.data()||{}).text;if(!t)return;var li=document.createElement("li");var sp=document.createElement("span");sp.className="cap-text";sp.textContent=t;var b=document.createElement("button");b.className="copy-btn";b.type="button";b.textContent="কপি";b.addEventListener("click",function(){if(navigator.clipboard)navigator.clipboard.writeText(t);b.textContent="✓ কপি হয়েছে";setTimeout(function(){b.textContent="কপি";},1500);});li.appendChild(sp);li.appendChild(b);ul.insertBefore(li,ul.firstChild);});}).catch(function(){});}catch(e){}})();</script>
 </body>
 </html>
