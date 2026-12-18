@@ -3166,8 +3166,13 @@
         var v = en ? cachedVoiceEn : cachedVoiceBn;
         if (v) u.voice = v;
         u.lang = en ? "en-US" : "bn-BD";
-        u.rate = 0.9;
-        u.pitch = 1.1;
+        var mood = String(cap.cat || cap.category || "") + " " + spokenText;
+        u.rate = 0.88; u.pitch = 1.15;
+        if (/sad|কষ্ট|দুঃখ|কান্না|বেদনা/i.test(mood)) { u.rate = 0.8; u.pitch = 1.0; }
+        else if (/funny|হাসি|মজা/i.test(mood)) { u.rate = 0.98; u.pitch = 1.25; }
+        else if (/love|ভালোবাসা|প্রেম/i.test(mood)) { u.rate = 0.85; u.pitch = 1.2; }
+        else if (/islamic|আল্লাহ|ইসলাম/i.test(mood)) { u.rate = 0.82; u.pitch = 1.05; }
+        else if (/attitude|অ্যাটিটিউড/i.test(mood)) { u.rate = 0.92; u.pitch = 1.1; }
         speakingId = cap.id;
         u.onend = function () { if (speakingId === cap.id) { speakingId = null; syncListenButtons(); } };
         u.onerror = function () { if (speakingId === cap.id) { speakingId = null; syncListenButtons(); } };
