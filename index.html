@@ -8993,13 +8993,16 @@ document.getElementById('copy-ad-close').addEventListener('click',function(){doc
 <script>setInterval(function(){['sticky-ad','top-ad'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var f=el.querySelector('iframe');if(f&&f.offsetHeight>10){el.style.opacity='1';el.style.pointerEvents='auto';}else{el.style.opacity='0';el.style.pointerEvents='none';}});},500);</script>
 <style>#quiz-section,#contest-section,#contest-winner-section,#plan-section,#shared-section,#maker-section,#collection-section,#birthday-section,#bday-section,#book-section,#season-section,#pick-section,#game-section,#today-section,#trend-section,#new-section,#request-section,#composer-view,.composer-entry,#learn-section,#week-section,#greet-section,.faq,#strend-section,#btn-post-top{display:none!important}</style>
 <script>var b=document.getElementById('btn-post-top');if(b&&b.parentElement)b.parentElement.style.display='none';</script>
-<div id="daily-new-caption" style="max-width:720px;margin:16px auto;padding:16px;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center"></div>
+<div id="daily-new-caption" style="max-width:720px;margin:16px auto;padding:16px"></div>
 <script>(function(){
-var cats=[["ভালোবাসা","তোমার হাসি আমার প্রতিদিনের সবচেয়ে সুন্দর শুরু।"],["কষ্ট","নীরবতাও কখনো কখনো সবচেয়ে জোরে কাঁদে।"],["ইসলামিক","আল্লাহর উপর ভরসা রাখো, পথ নিজেই খুলে যাবে।"],["ফানি","আমি অলস না, আমি শক্তি সাশ্রয়ী মানুষ।"],["বন্ধুত্ব","সত্যিকারের বন্ধু দূরে থাকলেও মন থেকে দূরে যায় না।"],["অ্যাটিটিউড","আমি নিজের মতোই থাকব, কারো পছন্দে বদলাব না।"],["মা","মায়ের দোয়াই জীবনের সবচেয়ে বড় সম্পদ।"]];
+var cats=[["ভালোবাসা","তোমার হাসি","আমার প্রতিদিনের সবচেয়ে সুন্দর শুরু"],["কষ্ট","নীরবতা","কখনো কখনো সবচেয়ে জোরে কাঁদে"],["ইসলামিক","আল্লাহর উপর ভরসা","পথ নিজেই খুলে দেয়"],["ফানি","আমি অলস না","আমি শক্তি সাশ্রয়ী মানুষ"],["বন্ধুত্ব","সত্যিকারের বন্ধু","দূরে থাকলেও মন থেকে দূরে যায় না"],["অ্যাটিটিউড","আমি নিজের মতোই থাকব","কারো পছন্দে বদলাব না"],["মা","মায়ের দোয়া","জীবনের সবচেয়ে বড় সম্পদ"]];
+var ends=["। ✨","। 💫","। 🌸","। ❤️","। 🔥"];
 var d=new Date();var seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
-var c=cats[seed%cats.length];
-var el=document.getElementById('daily-new-caption');
-el.innerHTML='<div style="font-weight:800;color:#c62828">✨ আজকের নতুন ক্যাপশন · '+c[0]+'</div><p style="font-size:1.1rem;margin:10px 0">'+c[1]+'</p><button onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+c[1]+'\')" style="padding:9px 20px;border:0;border-radius:8px;background:#c62828;color:#fff;font-weight:700">কপি করুন</button>';
+var html='<div style="font-weight:800;color:#c62828;text-align:center;font-size:1.1rem">✨ আজকের নতুন ক্যাপশন</div>';
+cats.forEach(function(c,i){var t=c[1]+' — '+c[2]+ends[(seed+i)%ends.length];
+html+='<div style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:14px;margin:10px 0;text-align:center"><div style="font-weight:700;color:#c62828">'+c[0]+'</div><p style="margin:8px 0">'+t+'</p><button data-copy="'+t+'" style="padding:8px 18px;border:0;border-radius:8px;background:#c62828;color:#fff;font-weight:700">কপি করুন</button></div>';});
+var el=document.getElementById('daily-new-caption');el.innerHTML=html;
+el.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b&&navigator.clipboard)navigator.clipboard.writeText(b.getAttribute('data-copy'));});
 })();</script>
 </body>
 </html>
