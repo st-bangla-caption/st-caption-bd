@@ -14,11 +14,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Bio &amp; Status | Bangla Caption BD</title>
 <meta name="description" content="Bio &amp; Status — 25 captions in one place. Copy your favourite and share it on Facebook, Instagram or WhatsApp — Bangla Caption BD." />
-<link rel="canonical" href="https://st-bangla-caption.github.io/st-caption-bd/categories/en-bio.html" />
+<link rel="canonical" href="https://st-news-bd.github.io/st-caption-bd/categories/en-bio.html" />
 <meta property="og:title" content="Bio &amp; Status | Bangla Caption BD" />
 <meta property="og:description" content="Bio &amp; Status — 25 captions in one place. Copy your favourite and share it on Facebook, Instagram or WhatsApp — Bangla Caption BD." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://st-bangla-caption.github.io/st-caption-bd/categories/en-bio.html" />
+<meta property="og:url" content="https://st-news-bd.github.io/st-caption-bd/categories/en-bio.html" />
 <style>body{font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#faf6f1;color:#222}
 .wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
 a{color:#c8401f}
@@ -70,13 +70,8 @@ footer{margin-top:28px;color:#777;font-size:14px}.cap-list li{display:flex;align
 <footer><a href="../">Bangla Caption BD — Bangla and English captions for everyday posts.</a></footer>
 </div>
 <script>document.querySelectorAll(".copy-btn").forEach(function(b){b.addEventListener("click",function(){var t=b.parentElement.querySelector(".cap-text").textContent;function done(m){b.textContent=m;setTimeout(function(){b.textContent=b.dataset.label;},1500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done("✓ Copied");},function(){done("Copy failed");});}else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done("✓ Copied");}catch(e){done("Copy failed");}document.body.removeChild(ta);}});});</script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>(function(){try{firebase.initializeApp({
-        apiKey: "AIzaSyAsid6V5zUzhJyP1YZgGMPVo1-AE70lw7g",
-        authDomain: "st-news-bd.firebaseapp.com",
-        projectId: "st-news-bd",
-        storageBucket: "st-news-bd.firebasestorage.app",
-        messagingSenderId: "218649351947",
-        appId: "1:218649351947:web:fc2615fe5cbe96d4d4b40e"
-      });firebase.firestore().collection("caption_posts").where("cat","==","en-bio").get().then(function(snap){var ul=document.querySelector(".cap-list");snap.forEach(function(d){var t=(d.data()||{}).text;if(!t)return;var li=document.createElement("li");var sp=document.createElement("span");sp.className="cap-text";sp.textContent=t;var b=document.createElement("button");b.className="copy-btn";b.type="button";b.textContent="কপি";b.addEventListener("click",function(){if(navigator.clipboard)navigator.clipboard.writeText(t);b.textContent="✓ কপি হয়েছে";setTimeout(function(){b.textContent="কপি";},1500);});li.appendChild(sp);li.appendChild(b);ul.insertBefore(li,ul.firstChild);});}).catch(function(){});}catch(e){}})();</script>
+<style>.caption-card,.card{font-size:1.15rem!important;padding:22px!important;margin:16px auto!important;max-width:92vw!important}</style>
+<script>(function(){var copies=0;document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.textContent;if(/copy|কপি/i.test(t)){copies++;if(copies%4===0){alert('বিজ্ঞাপন দেখুন');}}});
+document.querySelectorAll('.caption-card,.card,article,li').forEach(function(c){if(c.querySelector('.st-extra'))return;var txt=c.innerText.trim();if(txt.length<10)return;var d=document.createElement('div');d.className='st-extra';d.innerHTML='<button>শেয়ার</button> <button>শুনুন</button>';d.children[0].onclick=function(){var u=encodeURIComponent(txt);window.open('https://wa.me/?text='+u);};d.children[1].onclick=function(){var u=new SpeechSynthesisUtterance(txt);u.lang=/[\u0980-\u09FF]/.test(txt)?'bn-BD':'en-US';u.rate=.88;u.pitch=1.15;speechSynthesis.speak(u);};c.appendChild(d);});})();</script>
 </body>
 </html>
