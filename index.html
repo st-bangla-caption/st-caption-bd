@@ -3630,7 +3630,7 @@
           resultLine.textContent = "";
           return;
         }
-        var list = CAPTIONS.concat(EN_CAPTIONS, REMOTE_CAPTIONS).filter(matches);
+        var list = CAPTIONS.concat(REMOTE_CAPTIONS).filter(matches);
         gridEl.innerHTML = "";
         list.forEach(function (cap) { gridEl.appendChild(buildCard(cap)); });
         if (adsMidActive() && list.length > 3) {
@@ -3803,7 +3803,7 @@
 
       /* ---------- Random ---------- */
       document.getElementById("btn-random").addEventListener("click", function () {
-        var pool = activeLang ? currentCaps() : CAPTIONS.concat(EN_CAPTIONS, REMOTE_CAPTIONS);
+        var pool = activeLang ? currentCaps() : CAPTIONS.concat(REMOTE_CAPTIONS);
         if (!pool.length) return;
         var pick = pool[Math.floor(Math.random() * pool.length)];
         if (activeLang !== pick.lang) { activeLang = pick.lang; buildChips(); }
@@ -4445,7 +4445,7 @@
         if (!nt) return null;
         var wordsA = dupWordSet(text);
         var countA = Object.keys(wordsA).length;
-        var pool = CAPTIONS.concat(EN_CAPTIONS, REMOTE_CAPTIONS);
+        var pool = CAPTIONS.concat(REMOTE_CAPTIONS);
         var best = null;
         for (var i = 0; i < pool.length; i++) {
           var cap = pool[i];
@@ -5081,7 +5081,7 @@
          ============================================================ */
       function catCaptionCount(id) {
         var n = 0;
-        CAPTIONS.concat(EN_CAPTIONS, REMOTE_CAPTIONS).forEach(function (c) { if (c.c === id) n++; });
+        CAPTIONS.concat(REMOTE_CAPTIONS).forEach(function (c) { if (c.c === id) n++; });
         return n;
       }
       function baseNameOf(id) {
@@ -5361,7 +5361,7 @@
       var capViewTimer = null;
       var capObserver = null;
       function findCapById(id) {
-        var all = CAPTIONS.concat(EN_CAPTIONS, REMOTE_CAPTIONS);
+        var all = CAPTIONS.concat(REMOTE_CAPTIONS);
         for (var i = 0; i < all.length; i++) { if (all[i].id === id) return all[i]; }
         return null;
       }
@@ -6509,7 +6509,7 @@
          ============================================================ */
       var backupBtn = document.getElementById("backup-download");
       if (backupBtn) backupBtn.addEventListener("click", function () {
-        var all = CAPTIONS.concat(EN_CAPTIONS, REMOTE_CAPTIONS).map(function (cap) {
+        var all = CAPTIONS.concat(REMOTE_CAPTIONS).map(function (cap) {
           var cat = catById[cap.c];
           return {
             text: cap.t,
@@ -7450,7 +7450,7 @@
         var moodCat = genMoodSel ? genMoodSel.value : "";
         if (!topic && !moodCat) { showToast("আগে একটা টপিক লিখুন অথবা মুড বেছে নিন"); if (genTopicEl) genTopicEl.focus(); return; }
         var existing = {};
-        CAPTIONS.concat(EN_CAPTIONS, REMOTE_CAPTIONS).forEach(function (c) { existing[c.t.trim()] = true; });
+        CAPTIONS.concat(REMOTE_CAPTIONS).forEach(function (c) { existing[c.t.trim()] = true; });
         var results = [], used = {}, tries = 0;
         while (results.length < 3 && tries < 60) {
           tries++;
@@ -8349,7 +8349,7 @@
         if (!sel) return;
         var prev = sel.value;
         sel.innerHTML = "";
-        CAPTIONS.concat(EN_CAPTIONS, REMOTE_CAPTIONS).forEach(function (cap) {
+        CAPTIONS.concat(REMOTE_CAPTIONS).forEach(function (cap) {
           if (!catById[cap.c]) return;
           var o = document.createElement("option");
           o.value = cap.id;

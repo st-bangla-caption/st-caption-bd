@@ -2,7 +2,7 @@
    Basic offline cache: the app shell is cached on first visit,
    pages are network-first so fresh captions always win,
    and static files are served cache-first. */
-var CACHE_NAME = "st-caption-bd-v41";
+var CACHE_NAME = "st-caption-bd-v42";
 var APP_SHELL = [
   "./",
   "./index.html",
