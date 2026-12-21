@@ -8995,14 +8995,58 @@ document.getElementById('copy-ad-close').addEventListener('click',function(){doc
 <script>var b=document.getElementById('btn-post-top');if(b&&b.parentElement)b.parentElement.style.display='none';</script>
 <img src="banner6.webp" alt="ST Caption BD বাংলা ক্যাপশন" style="width:100%;max-width:900px;display:block;margin:12px auto;border-radius:16px"><div id="total-plus-badge" style="text-align:center;font-weight:800;color:#c62828;font-size:1.2rem;margin:12px"></div><div id="daily-new-caption" style="max-width:720px;margin:16px auto;padding:16px"></div>
 <script>(function(){
-var cats=[["ভালোবাসা","তোমার হাসি","আমার প্রতিদিনের সবচেয়ে সুন্দর শুরু"],["কষ্ট","নীরবতা","কখনো কখনো সবচেয়ে জোরে কাঁদে"],["ইসলামিক","আল্লাহর উপর ভরসা","পথ নিজেই খুলে দেয়"],["ফানি","আমি অলস না","আমি শক্তি সাশ্রয়ী মানুষ"],["বন্ধুত্ব","সত্যিকারের বন্ধু","দূরে থাকলেও মন থেকে দূরে যায় না"],["অ্যাটিটিউড","আমি নিজের মতোই থাকব","কারো পছন্দে বদলাব না"],["মা","মায়ের দোয়া","জীবনের সবচেয়ে বড় সম্পদ"]];
-var ends=["। ✨","। 💫","। 🌸","। ❤️","। 🔥"];
-var d=new Date();var seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+var pools={
+"ভালোবাসা":["তোমার হাসি — আমার প্রতিদিনের সবচেয়ে সুন্দর শুরু। 🌸","ভালোবাসা মানে পাশে থাকা, সবসময়, সব অবস্থায়। ❤️","তুমি এলে জীবনটা গল্পের মতো সুন্দর হয়ে গেল। ✨","হাজার মানুষের ভিড়ে চোখ শুধু তোমাকেই খোঁজে। 💫","তোমার নামটা মনে পড়লেই মনটা হেসে ওঠে। 🌹","ভালোবাসি বলা সহজ, প্রমাণ করাটাই আসল। ❤️","তুমি আমার প্রার্থনার সবচেয়ে সুন্দর উত্তর। 🤲","দূরত্ব যতই হোক, মনটা তোমার কাছেই থাকে। 💌"],
+"কষ্ট":["নীরবতা — কখনো কখনো সবচেয়ে জোরে কাঁদে। 💔","হাসির আড়ালে লুকিয়ে থাকে হাজারটা কষ্ট। 😔","যাকে সবচেয়ে বেশি বিশ্বাস করেছিলাম, সেই সবচেয়ে বেশি কাঁদালো। 🥀","কিছু কষ্ট কাউকে বলা যায় না, শুধু সহ্য করতে হয়। 🌧️","মন খারাপের রাতগুলো বড় লম্বা হয়। 🌙","ভালো আছি বলাটা এখন অভ্যাস হয়ে গেছে। 💔","চোখের পানি শুকিয়ে গেলেও মনের ব্যথা শুকায় না। 😢","সবাই পাশে থাকে সুখে, কষ্টে থাকে শুধু নিজের ছায়া। 🖤"],
+"ইসলামিক":["আল্লাহর উপর ভরসা — পথ নিজেই খুলে দেয়। 🤲","ধৈর্য ধরো, আল্লাহ সব দেখছেন। 🌙","নামাজই মনের সবচেয়ে বড় শান্তি। 🕌","যা পেয়েছো তার জন্য শুকরিয়া, যা পাওনি তার জন্য ধৈর্য। ✨","আল্লাহ যাকে ভালোবাসেন, তাকে পরীক্ষা করেন। 🤍","দুনিয়া ক্ষণস্থায়ী, আখিরাত চিরস্থায়ী। 🌿","মায়ের দোয়া আর আল্লাহর রহমত — এটাই সবচেয়ে বড় সম্পদ। 🤲","কষ্টের পরেই আসে স্বস্তি — এটা আল্লাহর ওয়াদা। 🌅"],
+"ফানি":["আমি অলস না — আমি শক্তি সাশ্রয়ী মানুষ। 😂","ঘুম আমার প্রিয় কাজ, বাকি সব বাধ্যতামূলক। 😴","ডায়েট কাল থেকে, আজকে বিরিয়ানি। 🍗","আমার মস্তিষ্ক ছুটিতে আছে, পরে আসুন। 🤣","টাকা নেই, কিন্তু স্বপ্ন বিলিয়নিয়ার। 💸","পড়াশোনা করি মন দিয়ে — মনটা অন্য কোথাও থাকে। 📚","আমি রাগ করি না, শুধু মুখটা এমন হয়ে যায়। 😤","সকালে উঠবো ভাবি, অ্যালার্ম ভাবে অন্য কথা। ⏰"],
+"বন্ধুত্ব":["সত্যিকারের বন্ধু — দূরে থাকলেও মন থেকে দূরে যায় না। 🤝","বন্ধু মানে বিপদে সবার আগে পাশে দাঁড়ানো। 💪","হাজার পরিচিতের চেয়ে একজন সত্যিকারের বন্ধু বড়। 🌟","বন্ধুত্বে হিসাব থাকে না, থাকে শুধু মন। ❤️","যে বন্ধু কাঁদতে দেখেও হাসাতে পারে, সেই আসল বন্ধু। 😊","দূরত্ব বন্ধুত্ব কমায় না, কমায় অবহেলা। 🌍","বন্ধু হলো সেই পরিবার, যাকে নিজে বেছে নেওয়া যায়। 🏠","সুখ ভাগ করলে বাড়ে, দুঃখ ভাগ করলে কমে — বন্ধুর কাছেই। 🤗"],
+"অ্যাটিটিউড":["আমি নিজের মতোই থাকব — কারো পছন্দে বদলাব না। 😎","আমাকে হারানো সহজ, পাওয়া কঠিন। 🔥","কথা কম, কাজ বেশি — এটাই আমার স্টাইল। 💯","যারা আমাকে নিচে নামাতে চায়, তারাই আমার সিঁড়ি। 🚀","আমার নীরবতাই আমার সবচেয়ে বড় উত্তর। 🖤","ভিড়ে মিশি না, নিজের পথ নিজেই বানাই। 👑","সম্মান দিলে সম্মান পাবে, নাহলে দূরত্ব পাবে। ⚡","আমি কারো সাথে প্রতিযোগিতা করি না, নিজের সাথেই করি। 🏆"],
+"মা":["মায়ের দোয়া — জীবনের সবচেয়ে বড় সম্পদ। 🤲","মা থাকলে ঘরটা জান্নাতের মতো লাগে। 🏠","মায়ের হাসিই পৃথিবীর সবচেয়ে সুন্দর দৃশ্য। 🌸","সবাই ছেড়ে গেলেও মা কখনো ছেড়ে যান না। ❤️","মায়ের হাতের রান্নার স্বাদ কোনো হোটেলে মেলে না। 🍲","মা মানে নিঃস্বার্থ ভালোবাসার আরেক নাম। 💖","যত বড়ই হই, মায়ের কাছে আমি এখনো ছোট্ট। 👶","মায়ের পায়ের নিচেই সন্তানের জান্নাত। 🌿"]};
+var cats=Object.keys(pools);
+var d=new Date();d.setHours(0,0,0,0);
+var start=new Date(2026,11,18);
+var days=Math.max(0,Math.floor((d-start)/86400000));
+var bnD=function(n){return String(n).replace(/[0-9]/g,function(x){return "০১২৩৪৫৬৭৮৯"[x];});};
+var months=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 var html='<div style="font-weight:800;color:#c62828;text-align:center;font-size:1.1rem">✨ আজকের নতুন ক্যাপশন</div>';
-var start=new Date(2026,11,18);var days=Math.max(0,Math.floor((d-start)/86400000));for(var day=days;day>=0;day--){cats.forEach(function(c,i){var t=c[1]+' — '+c[2]+ends[(seed-day+i)%ends.length];
-html+='<div style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:14px;margin:10px 0;text-align:center"><div style="font-weight:700;color:#c62828">'+c[0]+'</div><p style="margin:8px 0">'+t+'</p><button data-copy="'+t+'" style="padding:8px 18px;border:0;border-radius:8px;background:#c62828;color:#fff;font-weight:700">কপি করুন</button> <button data-share="'+t+'">শেয়ার</button> <button data-listen="'+t+'">শুনুন</button></div>';});}
-var el=document.getElementById('daily-new-caption');el.innerHTML=html;var total=459+(days*7);document.getElementById('total-plus-badge').textContent=total+'+ ক্যাপশন';
-el.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b&&navigator.clipboard)navigator.clipboard.writeText(b.getAttribute('data-copy'));});
+for(var day=days;day>=0;day--){
+  var dt=new Date(start.getTime()+day*86400000);
+  if(day<days){html+='<div style="font-weight:700;color:#555;text-align:center;margin:16px 0 4px">'+bnD(dt.getDate())+' '+months[dt.getMonth()]+'র ক্যাপশন</div>';}
+  cats.forEach(function(c){
+    var pool=pools[c];var t=pool[day%pool.length];
+    html+='<div style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:14px;margin:10px 0;text-align:center"><div style="font-weight:700;color:#c62828">'+c+'</div><p style="margin:8px 0">'+t+'</p><button data-copy="'+t+'" style="padding:8px 18px;border:0;border-radius:8px;background:#c62828;color:#fff;font-weight:700">কপি করুন</button> <button data-share="'+t+'">শেয়ার</button> <button data-listen="'+t+'">শুনুন</button></div>';
+  });
+}
+var el=document.getElementById('daily-new-caption');el.innerHTML=html;
+function syncBadge(){
+  var st=document.getElementById('stat-total');
+  var badge=document.getElementById('total-plus-badge');
+  if(!st||!badge)return;
+  var n=parseInt((st.textContent||'').replace(/[০-৯]/g,function(x){return "০১২৩৪৫৬৭৮৯".indexOf(x);}).replace(/[^0-9]/g,''),10);
+  if(n>0){badge.textContent=n+'+ ক্যাপশন';}
+}
+syncBadge();setInterval(syncBadge,1000);
+el.addEventListener('click',function(e){
+  var b=e.target.closest('[data-copy],[data-share],[data-listen]');if(!b)return;
+  var t=b.getAttribute('data-copy')||b.getAttribute('data-share')||b.getAttribute('data-listen');
+  if(b.hasAttribute('data-copy')){
+    if(navigator.clipboard){navigator.clipboard.writeText(t);}
+    var old=b.textContent;b.textContent='কপি হয়েছে ✓';setTimeout(function(){b.textContent=old;},1500);
+  }else if(b.hasAttribute('data-share')){
+    if(navigator.share){navigator.share({text:t}).catch(function(){});}
+    else{window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
+  }else{
+    try{
+      var clean=t.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/gu,'').trim();
+      var u=new SpeechSynthesisUtterance(clean);u.lang='bn-BD';u.rate=0.95;
+      var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('bn')===0;});
+      var fem=vs.filter(function(v){return /female|woman|zira|kalpana|lekha/i.test(v.name);});
+      if(fem.length)u.voice=fem[0];else if(vs.length)u.voice=vs[0];
+      speechSynthesis.cancel();speechSynthesis.speak(u);
+    }catch(err){}
+  }
+});
 })();</script>
 </body>
 </html>
