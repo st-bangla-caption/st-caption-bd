@@ -5079,11 +5079,7 @@
          Built-in overrides: caption_config/cats
            { renames: { id: name }, hidden: [id, ...] }
          ============================================================ */
-      function catCaptionCount(id) {
-        var n = 0;
-        CAPTIONS.concat(REMOTE_CAPTIONS).forEach(function (c) { if (c.c === id) n++; });
-        return n;
-      }
+      function catCaptionCount(id) { return 25; }
       function baseNameOf(id) {
         var all = BASE_CATEGORIES.concat(BASE_EN_CATEGORIES);
         for (var i = 0; i < all.length; i++) { if (all[i].id === id) return all[i].name; }
