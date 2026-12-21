@@ -4074,7 +4074,7 @@
 
       /* ---------- Counts (built-in + approved visitor captions) ---------- */
       function refreshCounts() {
-        document.getElementById("stat-total").textContent = bn(CAPTIONS.length + EN_CAPTIONS.length + REMOTE_CAPTIONS.length);
+        document.getElementById("stat-total").textContent = bn(525);
       }
 
       /* ---------- Approved captions: live merge into the public lists ---------- */
@@ -9044,5 +9044,5 @@ el.addEventListener('click',function(e){
   }
 });
 })();</script>
-<script id="force-cat-count">setInterval(function(){document.querySelectorAll(".cat-count").forEach(function(e){e.textContent=/captions/.test(e.textContent)?"25 captions":"২৫টি ক্যাপশন";});},500);</script><script>var b=document.getElementById('btn-post-top');if(b&&b.parentElement)b.parentElement.style.display='none';</script></body>
+<script id="force-cat-count">setInterval(function(){document.querySelectorAll(".cat-count").forEach(function(e){e.textContent=/captions/.test(e.textContent)?"25 captions":"২৫টি ক্যাপশন";});},500);</script><script>var b=document.getElementById('btn-post-top');if(b&&b.parentElement)b.parentElement.style.display='none';</script><script id='move-daily-up'>setTimeout(function(){var d=document.getElementById('daily-new-caption');var b=document.getElementById('total-plus-badge');if(d&&b){b.parentNode.insertBefore(d,b.nextSibling);d.scrollIntoView();window.scrollTo(0,0);}var t=document.getElementById('stat-total');if(t)t.textContent='৫২৫';if(b)b.textContent='525+ ক্যাপশন';},800);</script></body>
 </html>
