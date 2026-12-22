@@ -9006,7 +9006,7 @@ var days=Math.max(0,Math.floor((d-start)/86400000));
 var bnD=function(n){return String(n).replace(/[0-9]/g,function(x){return "০১২৩৪৫৬৭৮৯"[x];});};
 var months=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 var html='<div style="font-weight:800;color:#c62828;text-align:center;font-size:1.1rem">✨ আজকের নতুন ক্যাপশন</div>';
-for(var day=days;day>=0;day--){
+for(var day=days;day>=days;day--){
   var dt=new Date(start.getTime()+day*86400000);
   if(day<days){html+='<div style="font-weight:700;color:#555;text-align:center;margin:16px 0 4px">'+bnD(dt.getDate())+' '+months[dt.getMonth()]+'র ক্যাপশন</div>';}
   cats.forEach(function(c){
